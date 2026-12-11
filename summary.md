@@ -1,197 +1,210 @@
-# Hotel Room Booking System - Project Summary
+HOTEL ROOM BOOKING SYSTEM – PROJECT SUMMARY
 
-| | |
-|---|---|
-| **Name** | Mahendra Kumar |
-| **ERP No.** | RU-26-00150 |
-| **PS No.** | 61 |
-| **University** | Rungta International Skills University (B.Tech CSE) |
-| **Language** | Python 3 |
+University: Rungta International Skills University
+School: School of Computer Science and Engineering
+Course: Bachelor of Technology (Computer Science and Engineering)
+
+Student Name: Mahendra Kumar
+ERP Number: RU-26-00150
+PS No.: 61
+Project Title: Hotel Room Booking System
+Programming Language: Python 3
+File Storage: CSV File Handling
+
+1. Problem Statement
+
+Build a console-based application for a hotel where users can view available rooms, book a room for a guest for a number of nights, cancel a booking and generate a bill.
+
+The booking details are stored in a CSV file named "bookings.csv".
+
+2. Room Details and Billing
+
+Room No.| Room Type| Rate per Night
+101| Single| Rs. 2000
+102| Double| Rs. 3500
+201| Suite| Rs. 6000
+
+Billing Rules:
+
+- Bill = Room Rate × Number of Nights.
+- GST = 12%.
+- Total Bill = Amount + GST.
+- Nights must be between 1 and 30.
+
+3. Concepts Used
+
+- Python Dictionaries
+- Python Lists
+- Functions
+- File Handling
+- CSV Module
+- Exception Handling
+- Conditional Statements
+- Loops
+
+4. Approach and Logic
+
+1. Store room details in a dictionary.
+2. Store current bookings in a list of dictionaries.
+3. Use functions to view available rooms, book rooms, cancel bookings and generate bills.
+4. Validate room numbers and number of nights.
+5. Prevent double booking of rooms.
+6. Use the CSV module to read and write booking records.
+7. Load existing bookings from "bookings.csv" when the program starts.
+8. Save booking changes to "bookings.csv" after every booking or cancellation.
+
+5. Functions Used
+
+Function| Description
+"load_bookings()"| Loads booking records from CSV.
+"save_bookings()"| Saves booking records into CSV.
+"is_booked()"| Checks room availability.
+"find_booking()"| Finds booking details.
+"calculate_bill()"| Calculates amount, GST and total.
+"print_bill()"| Displays the bill.
+"view_available()"| Displays available rooms.
+"get_room_number()"| Validates room number.
+"book_room()"| Books a room.
+"cancel_booking()"| Cancels an existing booking.
+"generate_bill()"| Generates the booking bill.
+"main()"| Controls the main menu.
+
+6. CSV File Structure
+
+The project stores booking information in "bookings.csv".
+
+The CSV file contains three columns:
+
+- guest
+- room
+- nights
+
+Example:
+
+guest| room| nights
+Amit| 101| 2
+
+The program automatically saves updated booking records in the CSV file.
+
+7. Menu Options
+
+1. View Available Rooms
+2. Book a Room
+3. Generate Bill
+4. Cancel Booking
+5. Exit
+
+8. Test Cases and Results
+
+Test Case 1: Normal Input
+
+Input:
+
+- Menu Option 2 (Book)
+- Guest: Amit
+- Room: 101
+- Nights: 2
+
+Expected Output:
+
+Room 101 booked for Amit | 2 nights
+
+Bill: 4000 + GST 480 = Rs. 4480
+
+Actual Output:
+<img width="1366" height="768" alt="Screenshot (10)" src="https://github.com/user-attachments/assets/60e90255-dafd-436a-939f-7ff4b3047af7" />
 
 ---
 
-## 1. Overview
+Test Case 2: Boundary / Minimum Input
 
-A console application for a hotel. The user can:
+Input:
 
-- View the available rooms
-- Book a room for a number of nights
-- Cancel a booking
-- Generate the bill
+- Menu Option 2 (Book)
+- Guest: Neha
+- Room: 102
+- Nights: 1 (Minimum)
 
-All bookings are saved in `bookings.txt`, so the data is not lost when the program closes.
+Expected Output:
 
-## 2. Objective
-
-To build a simple and working Hotel Room Booking System using the Python concepts of **Dictionaries, Lists, Functions and File Handling**.
-
-## 3. Room Details and Billing Rules
-
-| Room No. | Type | Rate per night |
-|----------|--------|----------------|
-| 101 | Single | Rs. 2000 |
-| 102 | Double | Rs. 3500 |
-| 201 | Suite | Rs. 6000 |
-
-- **Bill = (rate x nights) + 12% GST**
-- Nights must be between **1 and 30**
-- A room can have only one booking at a time
-
-## 4. Approach and Logic
-
-- Room details are stored in a **dictionary** called `rooms` (room number is the key).
-- Current bookings are stored in a **list of dictionaries** called `bookings` (guest, room, nights).
-- The menu runs inside a `while` loop until the user chooses Exit.
-- After every booking or cancellation, the list is written to `bookings.txt`.
-- When the program starts, the bookings are loaded back from the file.
-- File line format: `guest|room|nights`
-
-## 5. Functions
-
-| Function | Purpose |
-|----------|---------|
-| `load_bookings()` | Reads bookings.txt at program start |
-| `save_bookings()` | Writes all bookings to bookings.txt |
-| `is_booked(room_no)` | Checks whether a room is already booked |
-| `find_booking(room_no)` | Returns the booking of a room |
-| `calculate_bill(room_no, nights)` | Calculates amount, GST and total |
-| `print_bill(room_no, nights)` | Prints the bill |
-| `view_available()` | Shows the rooms that are not booked |
-| `get_room_number()` | Takes the room number and validates it |
-| `book_room()` | Books a room after validation |
-| `cancel_booking()` | Cancels the booking of a room |
-| `generate_bill()` | Generates the bill for a booked room |
-| `main()` | Shows the menu and calls the functions |
-
-## 6. Validation
-
-- Room number must be a number and one of 101, 102 or 201.
-- Nights must be a number between 1 and 30.
-- Guest name cannot be empty.
-- An already booked room cannot be booked again.
-- Cancelling or asking for a bill of a room with no booking shows a message.
-
-## 7. Menu and How to Run
-
-```
-1. View available rooms
-2. Book a room
-3. Generate bill
-4. Cancel booking
-5. Exit
-```
-
-Run the program with: `python hotel_booking.py`
-
-## 8. Test Cases (4 out of 4 passed)
-
-### Test Case 1: Normal Input
-
-| Input | Expected Output |
-|-------|-----------------|
-| Menu option 2 (Book), Guest: Amit, Room: 101, Nights: 2 | Room 101 booked for Amit \| 2 nights<br>Bill: 4000 + GST 480 = Rs. 4480 |
-
-**Actual Output:**
-
-```
-Room 101 booked for Amit | 2 nights
-Bill: 4000 + GST 480 = Rs. 4480
-```
-
-**Screenshot:**
-
-<!-- Add Test Case 1 screenshot here, for example: ![Test Case 1](screenshots/image.jpg) -->
-<img width="1366" height="768" alt="WhatsApp Image 2026-11-16 at 4 59 46 PM" src="https://github.com/user-attachments/assets/6cb02124-3503-4afe-957b-98e2ee590129" />
-
-
-
-
-
-### Test Case 2: Boundary / Minimum Input
-
-| Input | Expected Output |
-|-------|-----------------|
-| Menu option 2 (Book), Guest: Neha, Room: 102, Nights: 1 (minimum) | Room 102 booked for Neha \| 1 night<br>Bill: 3500 + GST 420 = Rs. 3920 |
-
-**Actual Output:**
-
-```
 Room 102 booked for Neha | 1 night
+
 Bill: 3500 + GST 420 = Rs. 3920
-```
 
-**Screenshot:**
+Actual Output:
 
-<!-- Add Test Case 2 screenshot here, for example: ![Test Case 2](screenshots/image.jpg) -->
-<img width="1366" height="768" alt="WhatsApp Image 2026-11-16 at 4 59 49 PM" src="https://github.com/user-attachments/assets/9230302a-eca0-43fa-a87d-974e3f8f684d" />
+<img width="1366" height="768" alt="Screenshot (11)" src="https://github.com/user-attachments/assets/9e8afc28-38a4-4d25-8a65-1e8e07d8ddc5" />
 
 
+---
 
+Test Case 3: Invalid Input
 
+Input:
 
-### Test Case 3: Invalid Input
+- Room 101 is already booked by Amit.
+- Menu Option 2 (Book)
+- Guest: Neha
+- Room: 101
+- Nights: 3
 
-| Input | Expected Output |
-|-------|-----------------|
-| Room 101 is already booked by Amit. Menu option 2 (Book), Guest: Neha, Room: 101, Nights: 3 | Room 101 is already booked. Please choose another room. |
+Expected Output:
 
-**Actual Output:**
-
-```
 Room 101 is already booked. Please choose another room.
-```
 
-**Screenshot:**
+Actual Output:
 
-<!-- Add Test Case 3 screenshot here, for example: ![Test Case 3](screenshots/image.jpg) -->
-<img width="1366" height="768" alt="WhatsApp Image 2026-11-16 at 4 59 49 PM (1)" src="https://github.com/user-attachments/assets/a080c047-ac6c-4812-b030-bfb6d2c1b435" />
+<img width="1366" height="768" alt="Screenshot (12)" src="https://github.com/user-attachments/assets/b4a15d53-4b3a-47de-9968-6ddc70e1866c" />
 
 
+---
 
+Test Case 4: Different Valid Scenario
 
+Initial CSV Data:
 
-### Test Case 4: Different Valid Scenario
+"bookings.csv" contains:
 
-| Input | Expected Output |
-|-------|-----------------|
-| bookings.txt has: Room 101 - Amit - 2 nights<br>(a) Menu option 1 (Available rooms)<br>(b) Menu option 4 (Cancel): Room 101 | (a) 102 Double Rs. 3500, 201 Suite Rs. 6000<br>(b) Booking for room 101 cancelled. Room 101 is now available. |
+guest| room| nights
+Amit| 101| 2
 
-**Actual Output (a): Available rooms**
+(a) View Available Rooms
 
-```
-Available rooms:
+Input:
+
+- Menu Option 1 (Available Rooms)
+
+Expected Output:
+
 102 Double Rs. 3500
+
 201 Suite Rs. 6000
-```
 
-**Screenshot:**
+Actual Output (a):
 
-<!-- Add Test Case 4 (a) screenshot here, for example: ![Test Case 4 (a)](screenshots/image.jpg) -->
-<img width="1366" height="768" alt="WhatsApp Image 2026-11-16 at 4 59 49 PM (2)" src="https://github.com/user-attachments/assets/68eb77de-ca1d-45c8-8d91-9b3e15e09146" />
+<img width="1366" height="768" alt="Screenshot (13)" src="https://github.com/user-attachments/assets/90b7103e-e1ad-47a0-90b1-1fb34aabc7a7" />
 
 
+(b) Cancel Booking
 
+Input:
 
+- Menu Option 4 (Cancel)
+- Room: 101
 
-**Actual Output (b): Cancel room 101**
+Expected Output:
 
-```
 Booking for room 101 cancelled. Room 101 is now available.
-```
 
-**Screenshot:**
+Actual Output (b):
 
-<!-- Add Test Case 4 (b) screenshot here, for example: ![Test Case 4 (b)](screenshots/image.jpg) -->
-
-<img width="1366" height="768" alt="WhatsApp Image 2026-11-16 at 4 59 49 PM (3)" src="https://github.com/user-attachments/assets/727af8ea-2340-4c18-a4ec-1f605cc544b6" />
+<img width="1366" height="768" alt="Screenshot (14)" src="https://github.com/user-attachments/assets/97a39fc5-39e2-48fc-a1bc-291432bc4186" />
 
 
+9. Conclusion
 
+The Hotel Room Booking System successfully manages room availability, bookings, cancellations and bill generation.
 
-**Result:** All 4 actual outputs match the expected outputs.
+The project uses Python dictionaries, lists, functions and CSV file handling to store and manage booking records.
 
-## 9. Conclusion
-
-The project works as required. It supports viewing rooms, booking, cancellation and bill generation, and it stores the data safely in a file. It helped in learning how to use dictionaries, lists, functions and file handling together in Python.
-
-**Future improvements:** date-wise booking, customer login and a GUI.
+It provides a simple and efficient solution for hotel room booking management.
